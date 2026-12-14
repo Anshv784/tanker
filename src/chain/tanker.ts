@@ -85,6 +85,9 @@ const tok = (keys: AccountMeta[], ...data: (number | Uint8Array)[]) =>
 export const approveIx = (owner: PublicKey, mint: PublicKey, delegate: PublicKey, amount: bigint = 2n ** 64n - 1n) =>
   tok([w(ata(owner, mint)), r(delegate), s(owner)], 4, u64(amount));
 export const revokeIx = (owner: PublicKey, mint: PublicKey) => tok([w(ata(owner, mint)), s(owner)], 5);
+export const burnIx = (mint: PublicKey, owner: PublicKey, amount: bigint) => tok([w(ata(owner, mint)), w(mint), s(owner)], 8, u64(amount));
+/** Hands the account's rent to `to`. The account must be empty. */
+export const closeAccountIx = (mint: PublicKey, owner: PublicKey, to: PublicKey) => tok([w(ata(owner, mint)), w(to), s(owner)], 9);
 export const mintToIx = (mint: PublicKey, owner: PublicKey, authority: PublicKey, amount: bigint) => tok([w(mint), w(ata(owner, mint)), s(authority)], 7, u64(amount));
 export const initMintIx = (mint: PublicKey, decimals: number, authority: PublicKey) => tok([w(mint)], 20, Buffer.from([decimals]), authority.toBuffer(), Buffer.from([0]));
 export const createAtaIx = (payer: PublicKey, owner: PublicKey, mint: PublicKey) =>
