@@ -1,0 +1,10 @@
+[toolchain]
+anchor_version = "1.1.2"
+
+[programs.devnet]
+tanker = "GappfBsE2Bto52JXQHX7p3i775frbPSNh8Dxm28RWEFY"
+practice_pool = "BZDKahHkiS96xd4hnSAGNuSaxThqAnHy499VR69gnuuy"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"

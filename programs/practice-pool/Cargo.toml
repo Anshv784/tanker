@@ -1,0 +1,27 @@
+[package]
+name = "practice-pool"
+version = "0.1.0"
+description = "A devnet stand-in for an exchange, priced from CoinGecko. Not for mainnet."
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "practice_pool"
+
+[dependencies]
+anchor-lang = "1.0.2"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
