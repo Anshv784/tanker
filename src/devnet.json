@@ -1,0 +1,31 @@
+{
+  "keeper": "6p9uapxdr2GVY2bMsuMGLyN14GzBt2XDRUGiYf8HK3Sg",
+  "agent": "6o4evkH1ffRJ4tCxJTnG9cePLCZR5QD5sy2Qe8jHFMqZ",
+  "demo": "Ea83uuJL3PoFS12i3Eans3zL6CWG1cPP7WwogRbJPpjU",
+  "coins": [
+    {
+      "symbol": "USDC",
+      "decimals": 6,
+      "real": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "mint": "2XeM5yphJXh3qQaUnMPZdx3hjfJyN7eBbM96cdprcztv"
+    },
+    {
+      "symbol": "BONK",
+      "decimals": 5,
+      "real": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "mint": "98UgRhWeCREpKqP8fouwKiMCr83fepEg31UaZU5VTsba"
+    },
+    {
+      "symbol": "JUP",
+      "decimals": 6,
+      "real": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "mint": "HBJifN97vMkn4U4kTGryLKxM3gVA3fa63fBQqXyBS5bL"
+    },
+    {
+      "symbol": "WIF",
+      "decimals": 6,
+      "real": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "mint": "9mAqkXP56rUZ3eNKCLjbWQu4bQYkKokruDXamQnbUeHi"
+    }
+  ]
+}
