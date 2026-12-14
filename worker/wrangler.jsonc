@@ -1,0 +1,11 @@
+{
+  "name": "tanker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "HANGAR", "class_name": "Hangar" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hangar"] }]
+  // Secrets: COINGECKO_API_KEY, and the 64-number arrays from keys/: AGENT_KEY, KEEPER_KEY, DEMO_KEY
+}
