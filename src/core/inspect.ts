@@ -11,7 +11,7 @@ const CASH = new Set([WSOL, "11111111111111111111111111111111"]);
 
 async function balance(address: string, urls: string[]) {
   let last: unknown;
-  for (const url of urls) {
+  for (const url of [...urls, ...urls]) {
     try {
       return (await rpc<{ value: number }>(url, "getBalance", [address])).value;
     } catch (e) {
@@ -37,7 +37,7 @@ export async function inspect(cg: CoinGecko, address: string, o: { floor?: numbe
   const [lamports, wallet] = await Promise.all([balance(address, o.rpc ? [o.rpc] : MAINNET), cg.wallet(address)]);
   // Without limits of its own, pretend it just ran low: the interesting question is what it would sell.
   const target = o.target ?? Math.max(lamports * 2, 1e9);
-  const floor = o.floor ?? Math.max(lamports + 1, Math.floor(target / 2));
+  const floor = o.floor ?? Math.max(Math.round(lamports * 1.25), Math.floor(target / 2));
   const held = wallet.filter((t) => !CASH.has(t.address) && Number(t.value_usd) > 0.5).slice(0, 25);
   const m = await cg.markets([...held.map((t) => t.address), WSOL]);
   const solUsd = m.get(WSOL)?.priceUsd ?? 0;

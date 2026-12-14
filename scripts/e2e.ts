@@ -38,7 +38,7 @@ const m = await new CoinGecko(process.env.COINGECKO_API_KEY!).markets([...COINS.
 const solUsd = m.get(WSOL)!.priceUsd;
 const market = (mint: string): Market | null => {
   const r = m.get(coinOf(mint)?.real ?? "");
-  return r ? { ...r, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
+  return r ? { ...r, symbol: coinOf(mint)!.symbol, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
 };
 const price = (worseBps = 0) => go(COINS.map((c) => setPriceIx(keeper.publicKey, new PublicKey(c.mint), curveFor(m.get(c.real)!.priceUsd, m.get(c.real)!.reserveUsd, solUsd, c.decimals, worseBps))), [keeper]);
 const venue = practiceVenue(BASE_RPC, keeper.publicKey);

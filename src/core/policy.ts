@@ -118,7 +118,7 @@ export function decide(s: Situation, cfg: PolicyConfig = DEFAULTS): Plan {
   const runwayH = s.burnPerHour && s.burnPerHour > 0 ? s.lamports / s.burnPerHour : null;
   const urgent = runwayH !== null && runwayH < cfg.urgentRunwayH;
   const need = Math.max(0, s.target - s.lamports);
-  const sol = (n: number) => `${(n / SOL).toFixed(4)} SOL`;
+  const sol = (n: number) => `${(n / SOL).toLocaleString("en-US", n >= 100 * SOL ? { maximumFractionDigits: 1 } : { minimumFractionDigits: 4, maximumFractionDigits: 4 })} SOL`;
   const low = s.lamports < s.floor;
   const when = s.paused
     ? "The operator has paused refuelling."
@@ -148,7 +148,7 @@ function size(h: Holding, s: Situation, need: number, capBps: number, cfg: Polic
   if (!h.rule) return { ...c, skip: "The operator has not allowed it." };
   if (m.reserveUsd < cfg.minReserveUsd) return { ...c, skip: `Only ${usd(m.reserveUsd)} in its pools. Too thin to trust.` };
   const spread = spreadBps(m);
-  if (spread > cfg.maxSpreadBps) return { ...c, skip: `Its pools disagree by ${pct(spread / 100)}. Waiting for them to agree.` };
+  if (spread > cfg.maxSpreadBps) return { ...c, skip: `Its prices disagree by ${pct(spread / 100)}. Waiting for them to agree.` };
 
   const lamportsPerUnit = (m.priceUsd / s.solUsd) * SOL / unit;
   // Ask for a little extra to cover the impact and the pool's fee.

@@ -22,7 +22,7 @@ export async function practiceMarket(cg: CoinGecko) {
   if (!solUsd) throw new Error("CoinGecko has no SOL price right now.");
   const market = (mint: string): Market | null => {
     const r = m.get(coinOf(mint)?.real ?? "");
-    return r ? { ...r, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
+    return r ? { ...r, symbol: coinOf(mint)!.symbol, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
   };
   return { solUsd, market };
 }

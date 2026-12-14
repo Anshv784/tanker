@@ -108,7 +108,7 @@ export class Hangar extends DurableObject<Env> {
   }
   private marketOf = (mint: string): Market | null => {
     const r = this.prices?.m.get(coinOf(mint)?.real ?? "");
-    return r ? { ...r, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
+    return r ? { ...r, symbol: coinOf(mint)!.symbol, depthUsd: Math.max(r.reserveUsd, 100_000) / SCALE } : null;
   };
   async status(): Promise<HangarStatus> {
     const p = await this.market();
@@ -247,7 +247,7 @@ export class Hangar extends DurableObject<Env> {
     const p = await this.market();
     const seen = await this.see(t, 0);
     if (seen.lamports < BURST + RENT_FLOOR + 10_000) throw new Refusal("The paymaster is nearly empty. Wait for the tanker.", 409);
-    const allowed = COINS.filter((c) => seen.holdings.some((h) => h.mint === c.mint));
+    const allowed = COINS.filter((c) => p.m.get(c.real)?.priceUsd && seen.holdings.some((h) => h.mint === c.mint));
     if (!allowed.length) throw new Refusal("This paymaster has no token accounts.");
     const coin = allowed[this.bursts++ % allowed.length];
     const usd = ((BURST * 1.25) / 1e9) * p.solUsd;
@@ -289,6 +289,8 @@ export class Hangar extends DurableObject<Env> {
     if (!coins.length) throw new Refusal("Pick at least one token.");
     if (await getAccount(BASE_RPC, T.tankAddress(paymaster))) throw new Refusal("That paymaster already has a tank.", 409);
     const p = await this.market();
+    if (coins.length > 3) throw new Refusal("One transaction has room for three tokens.");
+    if (coins.some((c) => !p.m.get(c.real)?.priceUsd)) throw new Refusal("CoinGecko has no price for one of those tokens right now. Try again in a minute.", 503);
     const tank = T.tankAddress(paymaster);
     const worth = (c: (typeof COINS)[number], usd: number) => BigInt(Math.round((usd / p.m.get(c.real)!.priceUsd) * 10 ** c.decimals));
     const start = (target / 1e9) * p.solUsd * 0.8;

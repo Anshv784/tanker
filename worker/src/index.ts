@@ -28,7 +28,10 @@ async function route(req: Request, env: Env): Promise<Response> {
         const v = Number(url.searchParams.get(k));
         return v > 0 && v < 1e7 ? Math.round(v * 1e9) : undefined;
       };
-      const r = await inspect(new CoinGecko(env.COINGECKO_API_KEY), look[1], { floor: n("floor"), target: n("target") });
+      const r = await inspect(new CoinGecko(env.COINGECKO_API_KEY), look[1], { floor: n("floor"), target: n("target") }).catch((e: Error) => {
+        console.error("inspect", e.message.replace(/CG-\w+/g, ""));
+        throw new Refusal(/balance/.test(e.message) ? "Couldn't read that wallet from a public mainnet node. Try again in a moment." : "Couldn't finish that check. Try again in a moment.", 502);
+      });
       return json(r);
     }
   }
